@@ -1,5 +1,6 @@
 "use client";
 import { defaultPersona } from "@/templates/_personas";
+import { Eyebrow, Card } from "@/templates/_components";
 
 // Compare — pick among N. Parallel cards with the same rows.
 // Use when GOAL.md's press release describes "I'm picking between 3 options."
@@ -14,7 +15,7 @@ const options = [
     coverage: "States you tell them about",
     speed: "Days per question",
     fitFor: "Predictable single-state setup",
-    tone: "neutral",
+    tone: "neutral" as const,
     pick: "Stay with my CPA",
     note: "Cheap on paper. Slow on the days you need fast answers.",
   },
@@ -25,7 +26,7 @@ const options = [
     coverage: "All 50 states tracked",
     speed: "Real-time threshold alerts",
     fitFor: "Multi-state growth",
-    tone: "accent",
+    tone: "accent" as const,
     pick: "Switch to Shopify Tax",
     note: "Reads like a partner, not a vendor. Best fit for your trajectory.",
   },
@@ -36,7 +37,7 @@ const options = [
     coverage: "All 50 states + international",
     speed: "Real-time, enterprise SLA",
     fitFor: "$10M+ multi-country",
-    tone: "neutral",
+    tone: "neutral" as const,
     pick: "Pick Avalara",
     note: "Built for scale you don't have yet. Worth a re-visit at $5M GMV.",
   },
@@ -45,10 +46,7 @@ const options = [
 export default function Page() {
   return (
     <main className="mx-auto max-w-6xl px-6 py-10 space-y-6">
-      <header>
-        <p className="text-xs font-medium uppercase tracking-widest text-zinc-500">How would you like to handle tax for the next year?</p>
-        <p className="mt-1 text-sm text-zinc-700"><span className="font-medium text-zinc-900">{persona.role.split(", ")[1] ?? persona.role}</span> · {persona.name} · {persona.context}</p>
-      </header>
+      <Eyebrow surface="How would you like to handle tax for the next year?" persona={persona} />
 
       <div className="grid grid-cols-3 gap-4">
         {options.map((o) => (
@@ -94,16 +92,17 @@ export default function Page() {
         ))}
       </div>
 
-      <div className="rounded-xl border border-zinc-200 bg-white shadow-sm p-6">
+      <Card>
         <p className="text-xs font-medium uppercase tracking-widest text-zinc-500">How we picked the best fit</p>
         <p className="mt-2 text-sm text-zinc-700 leading-relaxed">
           At your scale ($1.4M GMV/yr, multi-state, growing), Shopify Tax beats the CPA on speed and beats Avalara on cost-to-fit. The tiebreaker is <span className="font-medium text-zinc-900">hours returned per month</span> — the surface that puts threshold alerts in your admin saves more of your weekends than the cheaper option.
         </p>
-      </div>
+      </Card>
     </main>
   );
 }
 
+// Comparison row — only used here, kept inline.
 function Row({ k, v }: { k: string; v: string }) {
   return (
     <div className="flex items-center justify-between text-xs">

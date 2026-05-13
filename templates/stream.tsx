@@ -1,5 +1,6 @@
 "use client";
 import { defaultPersona } from "@/templates/_personas";
+import { Card, Eyebrow, SecondaryButton, EscapeLink } from "@/templates/_components";
 
 // Stream — a long-running operation. The user opens this and watches it work.
 // Use when GOAL.md's press release describes "the system worked on this for X minutes/hours."
@@ -17,18 +18,15 @@ const phases = [
 export default function Page() {
   return (
     <main className="mx-auto max-w-2xl px-6 py-12 space-y-6">
-      <header>
-        <p className="text-xs font-medium uppercase tracking-widest text-zinc-500">Multi-state tax setup · running</p>
-        <p className="mt-1 text-sm text-zinc-700"><span className="font-medium text-zinc-900">{persona.role.split(", ")[1] ?? persona.role}</span> · {persona.name} · {persona.context}</p>
-      </header>
+      <Eyebrow surface="Multi-state tax setup · running" persona={persona} />
 
-      <div className="rounded-xl border border-zinc-200 bg-white shadow-sm p-6">
+      <Card>
         <p className="text-xs font-medium uppercase tracking-widest text-zinc-500">Setting up 3 new state registrations</p>
         <p className="mt-2 text-4xl font-semibold tracking-tight tabular-nums">8m 24s</p>
         <p className="mt-1 text-sm text-zinc-600">Estimated 4m 30s remaining. You don&apos;t have to watch — we&apos;ll page you for the signature step.</p>
-      </div>
+      </Card>
 
-      <div className="rounded-xl border border-zinc-200 bg-white shadow-sm p-6">
+      <Card>
         <ol className="space-y-5">
           {phases.map((p, i) => (
             <li key={i} className="flex gap-4">
@@ -55,11 +53,11 @@ export default function Page() {
             </li>
           ))}
         </ol>
-      </div>
+      </Card>
 
       <div className="flex items-center justify-between">
-        <button className="rounded-lg border border-zinc-300 bg-white px-4 py-2 text-sm font-medium text-zinc-700 hover:bg-zinc-50">Pause</button>
-        <button className="text-sm text-zinc-500 underline hover:text-zinc-700">Cancel — leave as-is →</button>
+        <SecondaryButton>Pause</SecondaryButton>
+        <EscapeLink>Cancel — leave as-is →</EscapeLink>
       </div>
     </main>
   );

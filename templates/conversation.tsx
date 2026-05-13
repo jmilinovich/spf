@@ -1,16 +1,19 @@
 "use client";
 import { useState } from "react";
 import { defaultPersona } from "@/templates/_personas";
+import { Eyebrow } from "@/templates/_components";
 
 // Conversation — back-and-forth. The user asks, the system answers, they refine.
 // Use when GOAL.md's press release describes "I ask, it answers in my voice."
 
 const persona = defaultPersona;
+const org = persona.role.includes(", ") ? persona.role.split(", ")[1] : persona.role;
+const firstName = persona.name.split(" ")[0];
 
 const seed = [
   {
     who: "system",
-    body: `Hey ${persona.name.split(" ")[0]} — tax copilot grounded on ${persona.role.split(", ")[1] ?? persona.role}. I can see your filings, registrations, and YTD sales by state. What's on your mind?`,
+    body: `Hey ${firstName} — tax copilot grounded on ${org}. I can see your filings, registrations, and YTD sales by state. What's on your mind?`,
   },
   { who: "user", body: "Do I need to register in Texas yet?" },
   {
@@ -35,10 +38,7 @@ export default function Page() {
 
   return (
     <main className="mx-auto max-w-2xl px-6 py-10 pb-32 space-y-6">
-      <header>
-        <p className="text-xs font-medium uppercase tracking-widest text-zinc-500">Tax copilot · grounded on {persona.role.split(", ")[1] ?? persona.role}</p>
-        <p className="mt-1 text-sm text-zinc-700"><span className="font-medium text-zinc-900">{persona.name}</span> · {persona.context}</p>
-      </header>
+      <Eyebrow surface={`Tax copilot · grounded on ${org}`} persona={persona} />
 
       <div className="space-y-3">
         {msgs.map((msg, i) => (
