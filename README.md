@@ -59,11 +59,22 @@ The contract for what each `intake/<slug>.md` file must contain. Seven required 
 
 ### `GOAL.md` — press release + state shape + fitness function
 
-The single most important document. Three blocks:
+The single most important document. Three blocks, each defined below:
 
-1. **The press release.** What the named user would say six months from now if it worked, in their voice. Problem-first — opens with the moment of struggle, then describes what the surface does about it.
-2. **The state shape.** One of seven — Sequential (one-shot win), Dashboard (continuous truth), Stream (long-running operation), Conversation (back-and-forth), Browse (discovery), Compare (choice among N), or Editor (live editing). Picked from what the press release describes, not from habit.
-3. **The fitness function.** Six to ten checks the rendered page must pass, scored by `scripts/score.sh`. If the page disagrees with the press release, the page is wrong. If the page passes but the score didn't move, the fitness function is wrong. The score is the contract; the page is the receipt.
+1. **The press release.** A short imagined launch announcement, written six months from now in the named user's voice, describing the painful moment they used to have, what changed, and what they got back. It's the target the prototype is built toward. If the page doesn't earn the press release sentence, the page is wrong.
+
+2. **The state shape.** The structural pattern the page follows — what *kind* of page it is. There are seven on the menu, each tied to how the user actually engages with the surface:
+   - **Sequential** — a wizard with a one-shot win. *"I set it up, now I'm done."*
+   - **Dashboard** — continuous truth you check on. *"I open this every Monday."*
+   - **Stream** — a long-running operation you watch. *"The system worked on this for an hour."*
+   - **Conversation** — back-and-forth. *"I ask, it answers, I refine."*
+   - **Browse** — discovery among many. *"I find the right one of many."*
+   - **Compare** — a choice among N options. *"I'm picking between three."*
+   - **Editor** — live editing. *"I change things and they take effect."*
+
+   The shape comes from what the press release describes, not from habit. If the user says they open it every Monday, the answer is Dashboard, not a multi-step Sequential wizard.
+
+3. **The fitness function.** A checklist — six to ten items — the rendered page must pass to count as done. Examples: *"hero number visible above the fold," "escape hatch one click away," "no placeholder text," "press-release sentence speakable in one breath."* Scored by `scripts/score.sh`. If the page passes every check but the press release still doesn't ring true, the checklist is wrong — fix the checklist, not the page. The score is the contract; the page is the receipt.
 
 ### `DESIGN.md` — voice + aesthetic + layout
 
