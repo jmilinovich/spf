@@ -53,42 +53,29 @@ export function Eyebrow({
   );
 }
 
-// PrimaryButton — wraps shadcn Button, default variant.
-// Keeps our zinc-900 aesthetic via className override; gets shadcn's a11y + focus behavior for free.
-export function PrimaryButton({
+// Button — wraps shadcn Button. Two variants: "primary" (zinc-900) and "secondary" (outlined).
+// Inherits shadcn's a11y + focus behavior; SPF aesthetic via className override.
+export function Button({
   children,
   onClick,
+  variant = "primary",
   className = "",
 }: {
   children: React.ReactNode;
   onClick?: () => void;
+  variant?: "primary" | "secondary";
   className?: string;
 }) {
+  const tone =
+    variant === "primary"
+      ? "bg-zinc-900 text-white hover:bg-zinc-800"
+      : "border-zinc-300 text-zinc-700 bg-white hover:bg-zinc-50";
+  const shadcnVariant = variant === "secondary" ? "outline" : "default";
   return (
     <ShadcnButton
+      variant={shadcnVariant}
       onClick={onClick}
-      className={`h-9 px-4 bg-zinc-900 text-white hover:bg-zinc-800 ${className}`}
-    >
-      {children}
-    </ShadcnButton>
-  );
-}
-
-// SecondaryButton — wraps shadcn Button, outline variant.
-export function SecondaryButton({
-  children,
-  onClick,
-  className = "",
-}: {
-  children: React.ReactNode;
-  onClick?: () => void;
-  className?: string;
-}) {
-  return (
-    <ShadcnButton
-      variant="outline"
-      onClick={onClick}
-      className={`h-9 px-4 border-zinc-300 text-zinc-700 bg-white hover:bg-zinc-50 ${className}`}
+      className={`h-9 px-4 ${tone} ${className}`}
     >
       {children}
     </ShadcnButton>

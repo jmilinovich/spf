@@ -1,6 +1,6 @@
 "use client";
 import { defaultPersona } from "@/templates/_personas";
-import { Card, Eyebrow, SecondaryButton, EscapeLink } from "@/templates/_components";
+import { Card, Eyebrow, Button, EscapeLink } from "@/templates/_components";
 
 // Stream — a long-running operation. The user opens this and watches it work.
 // Use when GOAL.md's press release describes "the system worked on this for X minutes/hours."
@@ -56,7 +56,7 @@ export default function Page() {
       </Card>
 
       <div className="flex items-center justify-between">
-        <SecondaryButton>Pause</SecondaryButton>
+        <Button variant="secondary">Pause</Button>
         <EscapeLink>Cancel — leave as-is →</EscapeLink>
       </div>
     </main>

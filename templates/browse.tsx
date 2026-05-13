@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 import { defaultPersona } from "@/templates/_personas";
-import { Card, Eyebrow, PrimaryButton, EscapeLink, StatusBadge } from "@/templates/_components";
+import { Card, Eyebrow, Button, EscapeLink, StatusBadge } from "@/templates/_components";
 
 // Browse — discovery. The user filters a list and inspects one option.
 // Use when GOAL.md's press release describes "I find the right one of many."
@@ -81,9 +81,9 @@ export default function Page() {
           </div>
 
           <div className="flex items-center justify-between pt-2">
-            <PrimaryButton>
+            <Button>
               {selected.status === "approaching" ? "Register now" : selected.status === "registered" ? "View filings" : "Set reminder"}
-            </PrimaryButton>
+            </Button>
             <EscapeLink>More detail →</EscapeLink>
           </div>
         </Card>

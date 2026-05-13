@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 import { defaultPersona } from "@/templates/_personas";
-import { Card, Eyebrow, PrimaryButton, EscapeLink, StatusBadge, Step } from "@/templates/_components";
+import { Card, Eyebrow, Button, EscapeLink, StatusBadge, Step } from "@/templates/_components";
 
 // Sequential — a one-shot win. Three views switched via in-component state.
 // Use when GOAL.md's press release describes "I set it up once, I got X back."
@@ -35,7 +35,7 @@ export default function Page() {
             </p>
           </Card>
           <div className="flex items-center justify-between">
-            <PrimaryButton onClick={() => setView("midflow")}>Set this up — 15 minutes</PrimaryButton>
+            <Button onClick={() => setView("midflow")}>Set this up — 15 minutes</Button>
             <EscapeLink>Remind me when I cross →</EscapeLink>
           </div>
         </>
@@ -53,7 +53,7 @@ export default function Page() {
             </ol>
           </Card>
           <div className="flex items-center justify-between">
-            <PrimaryButton onClick={() => setView("done")}>Confirm and continue</PrimaryButton>
+            <Button onClick={() => setView("done")}>Confirm and continue</Button>
             <EscapeLink onClick={() => setView("default")}>Go back to the manual process →</EscapeLink>
           </div>
         </>
