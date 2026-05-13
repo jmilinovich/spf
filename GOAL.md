@@ -1,20 +1,20 @@
-# GOAL.md — merchant-prototype
+# GOAL.md — spf
 
 > Give it a number. Render the surface. The press release is the number, made literal.
 
 An agent that opens this file should know three things by the time they finish reading it:
 
-1. **What sentence the merchant would say in six months if we got this right.** That sentence is the spec.
+1. **What sentence the user would say in six months if we got this right.** That sentence is the spec.
 2. **What state shape the page takes.** Sequential, dashboard, conversation, browse, compare, edit, stream — picked from the menu in `CLAUDE.md`.
 3. **Whether the page on screen is closer to that sentence than yesterday.** That's the fitness function.
 
-Working-backwards. The press release writes the prototype, not the other way around.
+Working-backwards. The press release writes the prototype, not the other way around. And the press release itself comes from `intake/<case>.md` — don't invent it; extract it.
 
 ---
 
 ## The press release
 
-**Write this section before touching `app/page.tsx`.** Replace the example below with the actual problem and merchant voice. The example is here to show the shape, not the substance.
+**Write this section from `intake/<case>.md`.** Replace the example below with the actual problem and user voice. The example happens to be a Shopify-Tax / merchant-facing case to show the shape — the framework supports any audience.
 
 ---
 
@@ -30,7 +30,7 @@ Working-backwards. The press release writes the prototype, not the other way aro
 Pick one from the menu in `CLAUDE.md`. Name the choice and a one-sentence justification grounded in the press release. **If unset, stop and pick before any UI work.**
 
 - **Chosen shape:** `Sequential` *(default → midflow → done)*
-- **Why this shape:** The press release describes a one-shot win — the merchant sets it up once and gets time back. A sequential state machine fits because the merchant moves from "I don't know" → "I'm doing it" → "it's done and I got time back." A dashboard would be wrong (there is no continuous truth to monitor; the work is one-time setup). A conversation would be wrong (the merchant doesn't need to refine; the path is known).
+- **Why this shape:** The example press release describes a one-shot win — the user sets it up once and gets time back. A sequential state machine fits because the user moves from "I don't know" → "I'm doing it" → "it's done." A dashboard would be wrong (no continuous truth to monitor). A conversation would be wrong (no refinement needed).
 
 When to revisit the shape: if rendering surfaces that the press release implies ongoing assistance (dashboard), a back-and-forth (conversation), a long-running operation (stream), or a comparison among options, change the shape *first*, then start `page.tsx` from a clean baseline.
 
@@ -48,13 +48,13 @@ A press release that no one can score against is decoration. Write **6–10 chec
 
 **Checks for the example press release above:**
 
-- [ ] **Anchor in under 5 seconds.** A merchant landing on the first view can name *which* state is the immediate concern and *how soon* they'll hit it. No reading required, just looking.
-- [ ] **Plain-English paragraph.** The explanation of the merchant's pain is one paragraph. No bullets. No statute citations. Written like a smart friend who happens to know.
-- [ ] **No info Shopify already has is asked twice.** The mid-flow never re-asks the merchant for their store name, address, tier, or jurisdiction.
-- [ ] **Time, not deltas.** Every value-claim on screen is in hours / days / minutes returned. No "↑ 12%" arrows. No abstract "efficiency."
-- [ ] **Escape hatch visible.** The mid-flow shows a "go back to the old way" link without making the merchant hunt for it.
-- [ ] **Continuity.** Merchant name, store, and numbers are identical across all states / sections.
-- [ ] **The done view earns the sentence.** Read DESIGN.md's smell test. A coffee roaster at 11pm would trust this screen.
+- [ ] **Anchor in under 5 seconds.** A user landing on the first view can name the load-bearing fact (which state, how soon) without reading.
+- [ ] **Plain-English paragraph.** The explanation of the user's pain is one paragraph. No bullets. No jargon citations. Written like a smart friend who happens to know.
+- [ ] **No info already known is asked twice.** The mid-flow never re-asks for context the system already has.
+- [ ] **The user's chosen value-axis is honored.** Every value-claim on screen is in the units the user cares about (in this case, hours / days returned — but for other cases it could be dollars unblocked, errors caught, decisions deferred).
+- [ ] **Escape hatch visible.** The mid-flow shows a "go back to the old way" link without making the user hunt for it.
+- [ ] **Continuity.** User name, context, and numbers are identical across all states / sections.
+- [ ] **The done view earns the sentence.** Read DESIGN.md's smell test against the screen.
 - [ ] **No lorem ipsum, no `__PLACEHOLDER__`, no round numbers.** Every string is plausibly observed.
 
 Score: `__ / 8`. **Ship when ≥ 7/8 AND the operator says ship.**
@@ -67,7 +67,7 @@ Each check should be:
 - **Observable** — visible on `localhost:3000`, not measured offline
 - **Specific to the press release** — generic UX checks ("the page loads") don't count
 - **Independent** — one check failing doesn't auto-fail another
-- **About the merchant's experience**, not about the implementation
+- **About the user's experience**, not about the implementation
 
 Aim for 6–10. Fewer is gaming; more is checklist theater.
 
@@ -94,6 +94,7 @@ Stop and report when ANY of:
 - Fitness score ≥ 7/8 AND the operator says ship
 - The press release has been re-written mid-build (the target moved — re-anchor before more work)
 - The state shape has changed mid-build (re-baseline before more work)
+- The intake's GAP fields have been filled in (re-extract before more work)
 - The operator says "stop"
 
 ---
@@ -104,28 +105,30 @@ The structure of what's on screen — driven by the chosen state shape.
 
 **For Sequential (this example):**
 
-1. **Default view.** The merchant lands. The surface tells them, plainly, the load-bearing fact with one paragraph of plain-English context.
-2. **Mid-flow view.** The merchant clicked through. The surface shows the ordered actions, the time expected, and the escape hatch.
-3. **Done view.** The action is complete. The surface confirms it and shows the *hours returned* — the press-release sentence made literal.
+1. **Default view.** The user lands. The surface tells them, plainly, the load-bearing fact with one paragraph of context.
+2. **Mid-flow view.** The user clicked through. The surface shows the ordered actions, the time expected, and the escape hatch.
+3. **Done view.** The action is complete. The surface confirms it and shows the press-release sentence made literal.
 
 **If shape were different, this section names the views/sections/sources instead. Examples:**
 
 - **Dashboard:** one rich view — name the 3–5 panels and their hierarchy.
 - **Stream:** the progress phases — name the checkpoints and what each shows.
 - **Conversation:** the affordances (composer, history, suggested follow-ups, persona) and the initial state.
-- **Browse:** the entity (apps, themes, suppliers), the filter axes, the result-card schema, the empty state.
+- **Browse:** the entity (apps, themes, records, people), the filter axes, the result-card schema, the empty state.
 - **Compare:** the N options and the comparison rows.
-- **Editor:** the things the merchant edits, the silent-save behavior, the surface that confirms the edit landed.
+- **Editor:** the things being edited, the silent-save behavior, the surface that confirms the edit landed.
 
-## Who the merchant is
+## Who the user is
 
-Be specific. Generic merchants don't read; named merchants do.
+Be specific. Generic users don't read; named users do.
 
 - **Who:** Independent coffee roaster running an established Shopify store.
-- **Stage:** Plus or Advanced tier; in business 3+ years; doing $500K–$3M GMV/yr.
-- **Geography:** US-based, multi-state. Pennsylvania threshold is the immediate trigger; 4–6 other states are climbing.
-- **What he reaches for today:** A patchwork of state Department of Revenue websites, a CPA he can't afford to call every threshold, and a spreadsheet that's two months out of date.
-- **What he says at 11pm on a Sunday:** *"I'll figure it out next weekend. I have to."* That phrase is the seam the product is trying to remove from his vocabulary.
+- **Stage / scale:** Plus or Advanced tier; in business 3+ years; doing $500K–$3M GMV/yr.
+- **Geography:** US-based, multi-state.
+- **What they reach for today:** A patchwork of state Department of Revenue websites, a CPA they can't afford to call every threshold, and a spreadsheet that's two months out of date.
+- **What they say at 11pm on a Sunday:** *"I'll figure it out next weekend. I have to."* That phrase is the seam the product is trying to remove from their vocabulary.
+
+The shape of this section stays the same for any audience: who, scale, geography, what they reach for today, what they say to themselves.
 
 ## Action catalog
 
@@ -133,12 +136,12 @@ Concrete moves to push score up, ordered by leverage.
 
 | Action | Lifts | How |
 |---|---|---|
-| Rewrite the press release with real specifics | several checks | The fitness function only earns the right to exist when the press release is real. Generic → specific is the highest-impact change. |
+| Rewrite the press release with real specifics from intake | several checks | Generic → specific is the highest-impact change. Pull from `intake/<case>.md`, not imagination. |
 | Replace round numbers with observed ones | 2 checks | "$100K" → "$97,840 in PA so far this year." Vary across categories; small variance week-to-week. |
 | Add the visible escape link (Sequential / Conversation / Editor) | 1 check | Plain underlined link, `text-zinc-500`. Always lower-left. |
-| Move from generic merchant to a named persona | 1 check | First + last name, store, geography, tier. Same name across all views. |
+| Move from generic user to a named persona | 1 check | First + last name, scope, geography, tier. Same name across all views. |
 | Strip every paragraph to its load-bearing sentence | 1 check | The first view should land in ≤ 5 seconds. Cut adjectives, cut throat-clearing, cut PM voice. |
-| Replace any percentage delta with hours-returned framing | 1 check | "5.4 hours back this month." No arrows. No %s. |
+| Replace any percentage delta with the user's value-axis | 1 check | "5.4 hours back this month" / "$2,475 saved" / "3 errors caught." No arrows. No %s. |
 
 ## Constraints
 
@@ -146,21 +149,24 @@ Hard rules. Not suggestions.
 
 1. **No backend.** No `app/api/`, no server actions, no DB. In-component fixtures.
 2. **One route.** `app/page.tsx`. Sections, views, panels via in-component state. Never a sibling route.
-3. **No npm Polaris.** Mimic Polaris-flavored typography and spacing in Tailwind utilities. See `DESIGN.md`.
+3. **No design-system npm package** (Polaris, Material, Ant). Mimic the language in Tailwind utilities. See `DESIGN.md`.
 4. **No component libraries.** Tailwind only.
 5. **No lorem ipsum.** Ever.
 6. **No animations.** State transitions are immediate. The surface is a working bench.
-7. **No theatre.** No "interview" framing in code, no "case study" — the repo reads as a real working project.
+7. **No theatre.** No "interview" framing in code, no "case study" framing — the repo reads as a real working project.
+8. **No fabricated intake.** Don't invent user details the conversation didn't say. GAP it; ask.
 
 ## File map
 
 | File | Role | Editable by agent? |
 |---|---|---|
+| `INTAKE.md` | Schema for intake | No. Schema-level. |
+| `intake/<case>.md` | The actual structured input | Yes — fill GAPs from the operator's words. |
 | `GOAL.md` | Press release + state shape + fitness function | Only when the press release or state shape changes. Don't game checks. |
 | `CLAUDE.md` | Covenant | No. |
 | `DESIGN.md` | Voice + aesthetic + layouts | No, unless the operator says so. |
 | `PLAN.md` | Live working log | Yes — append phases, mark completions. |
-| `app/page.tsx` | The merchant-facing surface | Yes. Default editing target. |
+| `app/page.tsx` | The user-facing surface | Yes. Default editing target. |
 | `app/layout.tsx` | Root layout, fonts | Rarely. Only if a layout change is the change. |
 | `app/globals.css` | Tailwind import + tokens | Rarely. DESIGN.md governs. |
 | `components/` | Local components | Only when `page.tsx` exceeds ~250 lines. |
@@ -174,7 +180,7 @@ When a stopping condition fires, write this in `PLAN.md` § Completed:
 Starting score: __ / __
 Ending score:   __ / __
 State shape:    __
-Press release:  <one line — what the merchant says now>
+Press release:  <one line — what the user says now>
 Changes made:   (commits, in order)
 Remaining gaps: (checks still red, one line each)
 Next move:      (the one thing a fresh agent should do next)
@@ -184,8 +190,9 @@ Next move:      (the one thing a fresh agent should do next)
 
 If rendering the page reveals that:
 
-- The merchant's stated pain isn't load-bearing, OR
+- The user's stated pain isn't load-bearing, OR
 - The chosen state shape doesn't fit the moment, OR
-- A claim in the press release feels unsupportable given what the surface has to do
+- A claim in the press release feels unsupportable given what the surface has to do, OR
+- The intake is too thin and the press release was reaching
 
-…then update *this file first* with a revised press release and / or state shape, then update the page to match. The disagreement is the feedback loop — surface it out loud.
+…then update *this file first* with a revised press release and / or state shape (or go back to `intake/<case>.md` and ask the operator to fill a GAP), then update the page to match. The disagreement is the feedback loop — surface it out loud.

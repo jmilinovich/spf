@@ -8,8 +8,8 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Merchant Prototype",
-  description: "Merchant-facing surface — built from GOAL.md.",
+  title: "SPF · Software Prototype Factory",
+  description: "Single-page prototype rendered backwards from GOAL.md.",
 };
 
 export default function RootLayout({
