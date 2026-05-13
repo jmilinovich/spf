@@ -15,7 +15,7 @@ The diagram above is rendered from `docs/journey.mmd`. Edit the `.mmd`, then re-
 ```bash
 npx -y @mermaid-js/mermaid-cli \
   -i docs/journey.mmd -o docs/journey.png \
-  -t default -b white -w 1600 -H 500 \
+  -t default -b transparent -w 1600 -H 500 \
   -p docs/mermaid-puppeteer-config.json
 ```
 
