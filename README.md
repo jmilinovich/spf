@@ -6,10 +6,18 @@ Five `/spf:*` skills carry the work from raw transcript to live Vercel URL. This
 
 ## The journey
 
-![SPF journey: transcript → /spf:intake → intake file → /spf:generate → variants gallery → /spf:iterate (remix · refine, loops back) → /spf:evaluate → ranked top-3 → /spf:promote → live Vercel URL](docs/journey.png)
+![SPF journey: transcript → /spf:intake → intake file → /spf:generate → variants gallery → /spf:iterate (remix · refine, loops back) → /spf:evaluate → ranked top-3 → /spf:promote → live Vercel URL](/Users/jm/src/spf/docs/journey.png)
 
-<details>
-<summary>Mermaid source (the image above is rendered from this)</summary>
+### Mermaid source
+
+The diagram above is rendered from `docs/journey.mmd`. Edit the `.mmd`, then re-render:
+
+```bash
+npx -y @mermaid-js/mermaid-cli \
+  -i docs/journey.mmd -o docs/journey.png \
+  -t default -b white -w 1600 -H 500 \
+  -p docs/mermaid-puppeteer-config.json
+```
 
 ```mermaid
 flowchart LR
@@ -24,17 +32,6 @@ flowchart LR
   R --> P["/spf:promote winner"]
   P --> URL([live Vercel URL])
 ```
-
-Re-render after edits:
-
-```bash
-npx -y @mermaid-js/mermaid-cli \
-  -i docs/journey.mmd -o docs/journey.png \
-  -t default -b white -w 1600 -H 500 \
-  -p docs/mermaid-puppeteer-config.json
-```
-
-</details>
 
 | Step | Skill | What it produces |
 |---|---|---|
