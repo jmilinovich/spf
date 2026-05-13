@@ -26,7 +26,7 @@ GAP fields block `GOAL.md` from being written. If you find yourself wanting to f
 
 ### 1. The problem statement (verbatim from the case-giver)
 
-The literal sentence(s) the person who named the problem said. If the operator paraphrased Crawford's prompt, capture both — Crawford's verbatim and the operator's paraphrase.
+The literal sentence(s) the person who named the problem said. If the operator paraphrased the case-giver's prompt, capture both — the case-giver's verbatim and the operator's paraphrase.
 
 Tagged `VERIFIED`. No paraphrase-as-VERIFIED.
 
@@ -98,7 +98,7 @@ People in the user's orbit named in the conversation. Their CPA, their wholesale
 
 ### 13. Failure modes the case-giver expects
 
-What Crawford (or whoever set the problem) named as the hard parts. *"Most candidates skip the compliance edge."* *"Watch out for the multi-currency case."* Verbatim if quoted, inferred if implied.
+What the case-giver named as the hard parts. *"Most candidates skip the compliance edge."* *"Watch out for the multi-currency case."* Verbatim if quoted, inferred if implied.
 
 ### 14. Constraints — what's explicitly out of scope
 

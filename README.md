@@ -43,7 +43,7 @@ flowchart LR
 
 ## Before the call
 
-Open `INTAKE-WALKTHROUGH.md` in a side window. It's the cheat sheet of canonical questions to ask the case-giver (Crawford-style or otherwise) so the transcript carries the 7 required fields when you paste it into `/spf:intake`.
+Open `INTAKE-WALKTHROUGH.md` in a side window. It's the cheat sheet of canonical questions to ask the case-giver so the transcript carries the 7 required fields when you paste it into `/spf:intake`.
 
 ## The quintet
 

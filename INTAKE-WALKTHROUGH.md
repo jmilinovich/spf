@@ -1,6 +1,6 @@
 # INTAKE-WALKTHROUGH.md — how to run the intake conversation
 
-> Pre-interview cheat sheet. Keep this open in a side window during a problem-scoping call (Crawford-style or otherwise). The goal: walk out with the 7 required fields from `INTAKE.md` crisp enough that `/spf:intake` can parse the transcript or paste into `intake/<slug>.md` without fabricating.
+> Pre-interview cheat sheet. Keep this open in a side window during a problem-scoping call. The goal: walk out with the 7 required fields from `INTAKE.md` crisp enough that `/spf:intake` can parse the transcript or paste into `intake/<slug>.md` without fabricating.
 >
 > Schema lives in `INTAKE.md`. Parser lives in the `/spf:intake` skill. This file is what you read *before* the call.
 

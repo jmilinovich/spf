@@ -86,11 +86,11 @@ US-only. 50-state sales-tax jurisdictional mess. Each state has its own economic
 
 ## 13. Failure modes the case-giver named
 
-- *(No explicit failure-mode call-outs in the synthetic case.)* [GAP — a real Crawford-style prompt would name "most candidates skip the cross-border / B2B / exemption-certificate edge"; ask before assuming.]
+- *(No explicit failure-mode call-outs in the synthetic case.)* [GAP — a real real-interview prompt would name "most candidates skip the cross-border / B2B / exemption-certificate edge"; ask before assuming.]
 
 ## 14. Constraints (explicit cuts)
 
-- *(No explicit constraints in the synthetic case.)* [In practice, Crawford-style cases often constrain: "don't try to solve onboarding," "stay US-only first pass," etc. — ask.]
+- *(No explicit constraints in the synthetic case.)* [In practice, real-interview cases often constrain: "don't try to solve onboarding," "stay US-only first pass," etc. — ask.]
 
 ## Open GAPs (block GOAL.md write)
 
