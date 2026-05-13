@@ -1,0 +1,11 @@
+flowchart LR
+  T([transcript]) --> I["/spf:intake"]
+  I --> M([intake/slug.md])
+  M --> G["/spf:generate N"]
+  G --> V([variants gallery])
+  V -.->|remix · refine| IT["/spf:iterate"]
+  IT --> V
+  V --> E["/spf:evaluate"]
+  E --> R([ranked top-3])
+  R --> P["/spf:promote winner"]
+  P --> URL([live Vercel URL])
