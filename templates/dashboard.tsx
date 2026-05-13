@@ -18,7 +18,7 @@ export default function Page() {
         right={<button className="text-xs text-zinc-500 underline hover:text-zinc-700">Refresh · 2 min ago →</button>}
       />
 
-      <div className="grid grid-cols-3 gap-4">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         <Card>
           <p className="text-xs font-medium uppercase tracking-widest text-zinc-500">States approaching nexus</p>
           <p className="mt-2 text-3xl font-semibold tracking-tight tabular-nums">3</p>
@@ -36,8 +36,8 @@ export default function Page() {
         </Card>
       </div>
 
-      <div className="grid grid-cols-3 gap-4">
-        <Card className="col-span-2">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <Card className="md:col-span-2">
           <p className="text-xs font-medium uppercase tracking-widest text-zinc-500">YTD sales by state — top 4</p>
           <div className="mt-5 grid grid-cols-4 gap-3 items-end h-40">
             {ytdByState.map((w, i) => (

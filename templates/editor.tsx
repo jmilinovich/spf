@@ -37,8 +37,8 @@ export default function Page() {
     <main className="mx-auto max-w-3xl px-6 py-10 space-y-6">
       <Eyebrow surface="Tax registrations · live edit" persona={persona} right={savedIndicator} />
 
-      <div className="grid grid-cols-4 gap-4">
-        <div className="col-span-1 space-y-1">
+      <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+        <div className="md:col-span-1 space-y-1">
           <p className="text-xs font-medium uppercase tracking-widest text-zinc-500 px-3 pb-2">{rows.length} states</p>
           {rows.map((s, i) => (
             <button
@@ -56,7 +56,7 @@ export default function Page() {
           ))}
         </div>
 
-        <div className="col-span-3 space-y-4">
+        <div className="md:col-span-3 space-y-4">
           <Card className="space-y-5">
             <div>
               <p className="text-xs font-medium uppercase tracking-widest text-zinc-500">{row.code}</p>

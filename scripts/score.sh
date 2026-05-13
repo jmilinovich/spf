@@ -98,13 +98,17 @@ else
   check "one route only" "fail" "found $route_count route files (expected 1)"
 fi
 
-# Check 5: no backend code (no app/api/, no lib/ with server logic)
+# Check 5: no backend code (no app/api/, no non-allowlisted files in lib/)
+# Allowlisted: lib/utils.ts (shadcn cn() helper). Adding business logic to lib/ is still a fail.
 if [[ -d "app/api" ]]; then
   check "no backend code" "fail" "app/api/ exists"
-elif [[ -d "lib" ]] && find lib -type f \( -name "*.ts" -o -name "*.tsx" \) 2>/dev/null | head -1 | grep -q .; then
-  check "no backend code" "fail" "lib/ contains code"
 else
-  check "no backend code" "pass"
+  extra=$(find lib -type f \( -name "*.ts" -o -name "*.tsx" \) 2>/dev/null | grep -v "^lib/utils\.ts$" | head -1)
+  if [[ -n "$extra" ]]; then
+    check "no backend code" "fail" "lib/ contains non-allowlisted file: $extra"
+  else
+    check "no backend code" "pass"
+  fi
 fi
 
 # Check 6: TypeScript clean

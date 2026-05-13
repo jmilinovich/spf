@@ -48,7 +48,7 @@ export default function Page() {
     <main className="mx-auto max-w-6xl px-6 py-10 space-y-6">
       <Eyebrow surface="How would you like to handle tax for the next year?" persona={persona} />
 
-      <div className="grid grid-cols-3 gap-4">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         {options.map((o) => (
           <div
             key={o.name}

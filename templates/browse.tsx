@@ -47,8 +47,8 @@ export default function Page() {
         ))}
       </div>
 
-      <div className="grid grid-cols-5 gap-4">
-        <div className="col-span-2 space-y-2">
+      <div className="grid grid-cols-1 lg:grid-cols-5 gap-4">
+        <div className="lg:col-span-2 space-y-2">
           {list.map((s) => (
             <button
               key={s.code}
@@ -68,7 +68,7 @@ export default function Page() {
           ))}
         </div>
 
-        <Card className="col-span-3 space-y-5 h-fit">
+        <Card className="lg:col-span-3 space-y-5 h-fit">
           <div>
             <p className="text-xs font-medium uppercase tracking-widest text-zinc-500">{selected.code} · {selected.status}</p>
             <p className="mt-1 text-2xl font-semibold tracking-tight text-zinc-900">{selected.name}</p>

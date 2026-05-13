@@ -48,6 +48,17 @@ Rules: accent never decorates — only on action affordances, status badges, pos
 
 Base unit 4px. Page padding `px-6` mobile, `px-8` `sm:` and up. Card padding `p-6`, stack gap `gap-4`. Container width by state shape (see below). Breathing room over compression — the surface should never feel like a form.
 
+## Responsive defaults
+
+Multi-column grids must collapse to single column on narrow viewports. The convention:
+
+- 3-column layouts (Dashboard hero row, Compare cards): `grid-cols-1 md:grid-cols-3`
+- 4-column layouts (Editor sidebar + content): `grid-cols-1 md:grid-cols-4` + `md:col-span-N` on children
+- 5-column layouts (Browse list + detail): `grid-cols-1 lg:grid-cols-5` + `lg:col-span-N` on children
+- Text content uses `min-w-0` + `truncate` where overflow is possible
+
+The viewport floor is ~360px (iPhone SE width). Any prototype must read cleanly there.
+
 ## Motion
 
 The surface barely moves. Default `transition-colors duration-150` on interactive elements. State transitions replace content immediately — no fade, no slide. Numbers don't count up; they're just there. No `framer-motion`, no `react-spring`, no `animate-pulse` except on a true loading skeleton.

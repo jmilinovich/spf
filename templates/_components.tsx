@@ -1,17 +1,26 @@
 "use client";
 // templates/_components.tsx
 //
-// Shared component kit for the 7 shape templates. Implements DESIGN.md's
-// component vocabulary as actual TypeScript components instead of leaving
-// the vocabulary as a description that templates inline-redefine.
+// SPF component kit. A thin layer over shadcn primitives plus SPF-specific
+// compositions that aren't in any library.
 //
-// Templates import what they need from here. The kit is small and
-// composes-don't-expand — when a template needs something not in here,
-// the template defines it inline rather than growing the kit.
+// What comes from shadcn (in `components/ui/*`):
+//   - Button (we wrap as PrimaryButton / SecondaryButton)
+//   - Switch (we wrap as Toggle with title+sub structure)
+//   - Input (used inline by Conversation templates)
+//
+// What stays custom here:
+//   - Card — our padding/spacing is opinionated; shadcn Card has 7 subcomponents we don't need
+//   - Eyebrow — SPF persona-context header, not in any library
+//   - StatusBadge — 4 semantic tones (warn/accent/signal/neutral), not in shadcn's brand-shaped variants
+//   - EscapeLink — the trust-signal "go back to the old way" affordance
+//   - Step — SPF-specific Sequential mid-flow item
 
 import type { Persona } from "./_personas";
+import { Button as ShadcnButton } from "@/components/ui/button";
+import { Switch as ShadcnSwitch } from "@/components/ui/switch";
 
-// Card — default frame for any chunk of content.
+// Card — default frame for any chunk of content. Custom (shadcn's Card has subcomponents we skip).
 export function Card({ children, className = "" }: { children: React.ReactNode; className?: string }) {
   return (
     <div className={`rounded-xl border border-zinc-200 bg-white shadow-sm p-6 ${className}`}>
@@ -20,9 +29,7 @@ export function Card({ children, className = "" }: { children: React.ReactNode; 
   );
 }
 
-// Eyebrow — the persona-context header that every shape opens with.
-// Pass a `surface` label (what this page is) and the `persona`.
-// Pass `right` for shape-specific affordances (e.g., Dashboard's refresh button).
+// Eyebrow — persona-context header every shape opens with. SPF-specific.
 export function Eyebrow({
   surface,
   persona,
@@ -32,11 +39,10 @@ export function Eyebrow({
   persona: Persona;
   right?: React.ReactNode;
 }) {
-  // Persona.role looks like "owner, Connect Roasters" — show the org if present, else the full role.
   const org = persona.role.includes(", ") ? persona.role.split(", ")[1] : persona.role;
   return (
-    <header className="flex items-end justify-between">
-      <div>
+    <header className="flex flex-wrap items-end justify-between gap-4">
+      <div className="min-w-0">
         <p className="text-xs font-medium uppercase tracking-widest text-zinc-500">{surface}</p>
         <p className="mt-1 text-sm text-zinc-700">
           <span className="font-medium text-zinc-900">{org}</span> · {persona.name} · {persona.context}
@@ -47,31 +53,49 @@ export function Eyebrow({
   );
 }
 
-// PrimaryButton — the action affordance.
-export function PrimaryButton({ children, onClick }: { children: React.ReactNode; onClick?: () => void }) {
+// PrimaryButton — wraps shadcn Button, default variant.
+// Keeps our zinc-900 aesthetic via className override; gets shadcn's a11y + focus behavior for free.
+export function PrimaryButton({
+  children,
+  onClick,
+  className = "",
+}: {
+  children: React.ReactNode;
+  onClick?: () => void;
+  className?: string;
+}) {
   return (
-    <button
+    <ShadcnButton
       onClick={onClick}
-      className="rounded-lg bg-zinc-900 px-4 py-2 text-sm font-medium text-white hover:bg-zinc-800 transition-colors"
+      className={`h-9 px-4 bg-zinc-900 text-white hover:bg-zinc-800 ${className}`}
     >
       {children}
-    </button>
+    </ShadcnButton>
   );
 }
 
-// SecondaryButton — the alternative. Lighter weight, white background.
-export function SecondaryButton({ children, onClick }: { children: React.ReactNode; onClick?: () => void }) {
+// SecondaryButton — wraps shadcn Button, outline variant.
+export function SecondaryButton({
+  children,
+  onClick,
+  className = "",
+}: {
+  children: React.ReactNode;
+  onClick?: () => void;
+  className?: string;
+}) {
   return (
-    <button
+    <ShadcnButton
+      variant="outline"
       onClick={onClick}
-      className="rounded-lg border border-zinc-300 bg-white px-4 py-2 text-sm font-medium text-zinc-700 hover:bg-zinc-50 transition-colors"
+      className={`h-9 px-4 border-zinc-300 text-zinc-700 bg-white hover:bg-zinc-50 ${className}`}
     >
       {children}
-    </button>
+    </ShadcnButton>
   );
 }
 
-// EscapeLink — the "go back to the old way" affordance. Always available in flows > 1 step.
+// EscapeLink — the trust-signal "go back to the old way." Custom (it's a styled text link).
 export function EscapeLink({ children, onClick }: { children: React.ReactNode; onClick?: () => void }) {
   return (
     <button
@@ -83,7 +107,7 @@ export function EscapeLink({ children, onClick }: { children: React.ReactNode; o
   );
 }
 
-// StatusBadge — small pill with label. Four tones.
+// StatusBadge — 4 semantic tones. Custom (shadcn Badge has brand-shaped variants, not semantic).
 export function StatusBadge({
   tone = "neutral",
   children,
@@ -104,7 +128,7 @@ export function StatusBadge({
   );
 }
 
-// Step — numbered item with label + sublabel + who-does-it.
+// Step — numbered item with label + sublabel + who. SPF-specific Sequential mid-flow item.
 export function Step({
   n,
   title,
@@ -121,7 +145,7 @@ export function Step({
       <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-zinc-100 text-xs font-medium text-zinc-700">
         {n}
       </span>
-      <div className="flex-1">
+      <div className="flex-1 min-w-0">
         <p className="text-sm font-medium text-zinc-900">{title}</p>
         <p className="mt-0.5 text-sm text-zinc-600">{sub}</p>
         <p className="mt-1 text-xs text-zinc-500">{who}</p>
@@ -130,7 +154,8 @@ export function Step({
   );
 }
 
-// Toggle — labelled on/off control.
+// Toggle — labelled on/off, wraps shadcn Switch.
+// Gets keyboard focus, aria-checked, role="switch" semantics for free.
 export function Toggle({
   on,
   onChange,
@@ -144,22 +169,15 @@ export function Toggle({
 }) {
   return (
     <div className="flex items-start justify-between gap-4">
-      <div>
+      <div className="flex-1 min-w-0">
         <p className="text-sm font-medium text-zinc-900">{title}</p>
         <p className="mt-0.5 text-sm text-zinc-600">{sub}</p>
       </div>
-      <button
-        onClick={onChange}
-        className={`relative inline-flex h-6 w-11 shrink-0 rounded-full transition-colors ${
-          on ? "bg-emerald-500" : "bg-zinc-200"
-        }`}
-      >
-        <span
-          className={`absolute top-0.5 h-5 w-5 rounded-full bg-white shadow transition-transform ${
-            on ? "translate-x-5" : "translate-x-0.5"
-          }`}
-        />
-      </button>
+      <ShadcnSwitch
+        checked={on}
+        onCheckedChange={onChange}
+        className="shrink-0 data-[state=checked]:bg-emerald-500"
+      />
     </div>
   );
 }

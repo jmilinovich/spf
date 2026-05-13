@@ -51,7 +51,7 @@ Choice is named in `GOAL.md` under **State shape**. If the right shape isn't her
 - Don't default to sequential states. Pick the shape that fits the press release.
 - Don't split a single screen into multiple routes. One route — `app/page.tsx` — with in-component state.
 - Don't add tests, README, CONTRIBUTING. Not in scope.
-- Don't add component libraries (`shadcn/ui`, `radix-ui`, `headless-ui`). Tailwind alone.
+- Don't `npm install` styled component libraries (`@mui/material`, `@shopify/polaris`, `antd`, `chakra-ui`). They bring runtime dependencies and opinionated styling that fights Tailwind. **Exception:** shadcn primitives are fine — they're copied into `components/ui/` as plain TypeScript files (no `npm install` of a "shadcn" runtime package), wrap Base UI / Radix for a11y, and can be styled via Tailwind. Add via `pnpm dlx shadcn@latest add <name>`.
 - Don't add design-system npm packages (Polaris, Material, Ant). Mimic the language in Tailwind — see `DESIGN.md`.
 - Don't add state-management libraries. `useState` is enough for any shape in the menu.
 - Don't add animation libraries unless explicitly asked.
@@ -117,11 +117,18 @@ The same rule applies upstream: if the intake is too thin to write a good press 
 app/
   layout.tsx          root layout, fonts, body chrome
   page.tsx            the user-facing surface — single file, in-component states
-  globals.css         Tailwind import + minimal token overrides
-components/           local components (only when app/page.tsx exceeds ~250 lines)
+  globals.css         Tailwind import + shadcn CSS variables
+components/
+  ui/                 shadcn primitives (Button, Card, Badge, Switch, Input, …)
+lib/
+  utils.ts            shadcn cn() helper (only file allowed in lib/)
 intake/               per-case input — one file per scoped problem
-templates/            (after PI1 ships) shape skeletons + persona fixtures
-scripts/              (after PI3 ships) fitness checker + shape switcher
+templates/            shape skeletons + persona roster + SPF component kit
+  _components.tsx     SPF kit — wraps shadcn primitives + custom compositions (Eyebrow, Step, StatusBadge)
+  _personas.ts        centralized persona roster
+  <shape>.tsx         drop-in app/page.tsx candidates
+scripts/
+  score.sh            runnable fitness function
 INTAKE.md             schema for what an intake looks like
 CLAUDE.md             this file
 GOAL.md               press release + state shape + fitness function
@@ -129,4 +136,4 @@ DESIGN.md             voice + aesthetic + layout patterns
 PLAN.md               live working log
 ```
 
-Don't add `lib/`, `hooks/`, `utils/`, `types/` until the page outgrows a single file.
+Don't add `hooks/`, `utils/`, `types/` directories — and don't add files to `lib/` beyond `utils.ts`. If you need a helper, define it inline or extend `templates/_components.tsx`.
