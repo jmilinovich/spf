@@ -45,18 +45,39 @@ flowchart LR
 
 Open `INTAKE-WALKTHROUGH.md` in a side window. It's the cheat sheet of canonical questions to ask the case-giver (Crawford-style or otherwise) so the transcript carries the 7 required fields when you paste it into `/spf:intake`.
 
-## The spec files
+## The quintet
 
-The repo is a fixed scaffold around five spec files plus per-case input:
+The repo is a fixed scaffold around five spec files. Every change touches one of them — no scattered config, no extras. The shape stays small on purpose: if you can't explain what each file is for in one breath, you've got more files than you need. This is also what you walk an interviewer through while `/spf:generate` is fanning out in the background.
 
-- `INTAKE.md` — schema for the structured input
-- `intake/<slug>.md` — per-case extracted input (one per case, produced by `/spf:intake`)
-- `GOAL.md` — press release + state shape + fitness function (written from intake)
-- `CLAUDE.md` — covenant for any Claude agent in this repo
-- `DESIGN.md` — voice, aesthetic, layout patterns
-- `PLAN.md` — live working log
+### `CLAUDE.md` — the covenant
 
-`CLAUDE.md` is the only file an agent reads at session start; everything else is consulted in order as the loop progresses.
+The first and only file an agent reads at session start. Tells it what the project is, what to do, what *not* to do, the state-shape menu, the stack, the loop, and how to commit. Opinionated by design — *"don't default to sequential," "no styled component libraries," "one route — `app/page.tsx`," "don't fabricate intake fields."* When the agent is about to go off the rails, `CLAUDE.md` is what pulls it back.
+
+### `INTAKE.md` — the schema
+
+The contract for what each `intake/<slug>.md` file must contain. Seven required fields — problem statement (verbatim), audience type, named user, pain in user voice (quantified), six-month outcome, value axis, domain context — plus seven useful ones (numbers, stage, existing tools, geography, stakeholders, failure modes, constraints). Every field carries a confidence tag: `VERIFIED` (verbatim quote), `INFERRED` (one-sentence reasoning chain), or `GAP` (named what's missing). The intake is upstream of the press release — `GOAL.md` is written FROM it, never from imagination.
+
+### `GOAL.md` — press release + state shape + fitness function
+
+The single most important document. Three blocks:
+
+1. **The press release.** What the named user would say six months from now if it worked, in their voice. Problem-first — opens with the moment of struggle, then describes what the surface does about it.
+2. **The state shape.** One of seven — Sequential (one-shot win), Dashboard (continuous truth), Stream (long-running operation), Conversation (back-and-forth), Browse (discovery), Compare (choice among N), or Editor (live editing). Picked from what the press release describes, not from habit.
+3. **The fitness function.** Six to ten checks the rendered page must pass, scored by `scripts/score.sh`. If the page disagrees with the press release, the page is wrong. If the page passes but the score didn't move, the fitness function is wrong. The score is the contract; the page is the receipt.
+
+### `DESIGN.md` — voice + aesthetic + layout
+
+Typography, spacing, color, density, copy voice, layout patterns. The agent consults this when choosing class names, copy tone, and component composition. If `DESIGN.md` and `GOAL.md` ever disagree, `GOAL.md` wins — the press release describes the surface; design serves it.
+
+### `PLAN.md` — the live working log
+
+What's done, what's in progress, what's blocked, in dependency order. Tasks are agent-executable — each names file paths, acceptance criteria, and a named check (a fitness flip, `pnpm check` exits 0, the page renders clean). Read second after `CLAUDE.md` to find the next unblocked phase. Stewarded by `/mili:plan`.
+
+### And the per-case input
+
+`intake/<slug>.md` (one per case, produced by `/spf:intake`) lives under `intake/` and is the actual extracted conversation `GOAL.md` gets written from. It's not part of the static quintet because it changes per case — but it's the keystone that makes the rest concrete.
+
+The read order at session start: `CLAUDE.md` (covenant) → `INTAKE.md` (schema) → `intake/<case>.md` (input) → `GOAL.md` (target) → `DESIGN.md` (style) → `PLAN.md` (state). Five files plus one per-case input is the whole spec.
 
 ## Run
 
